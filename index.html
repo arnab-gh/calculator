@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Scientific Calculator</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: grid;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    font-family: Arial;
+    transition: 0.3s;
+}
+
+/* LIGHT MODE */
+.light {
+    background: #f2f2f2;
+    color: #111;
+}
+
+.light .calculator {
+    background: #ffffff;
+}
+
+.light .screen {
+    background: #eaeaea;
+    color: #111;
+}
+
+.light button {
+    background: #ddd;
+    color: #111;
+}
+
+/* CALCULATOR */
+.calculator {
+    width: 320px;
+    background: #1e1e2f;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.screen {
+    height: 70px;
+    background: black;
+    color: #00ff99;
+    font-size: 26px;
+    text-align: right;
+    padding: 15px;
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+}
+
+button {
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    background: #2c2c3e;
+    color: #e4e6ff;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 4px 4px 10px rgba(0,0,0,0.4);
+}
+
+button:hover {
+    background: #3a3a55;
+    transform: scale(0.96);
+    box-shadow: inset 2px 2px 6px rgba(0,0,0,0.6);
+}
+
+.equal {
+    background: #ff9800;
+}
+
+.clear {
+    background: #e74c3c;
+}
+
+.science {
+    background: #3a3a55;
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    .calculator {
+        width: 95%;
+        padding: 10px;
+    }
+
+    button {
+        padding: 14px;
+        font-size: 18px;
+    }
+
+    .screen {
+        font-size: 22px;
+        height: 60px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button onclick="toggleTheme()">🌙 Toggle</button>
+
+<div class="calculator">
+    <div id="screen" class="screen">0</div>
+
+    <div class="buttons">
+        <button class="science" onclick="func('Math.sin(')">sin</button>
+        <button class="science" onclick="func('Math.cos(')">cos</button>
+        <button class="science" onclick="func('Math.tan(')">tan</button>
+        <button class="clear" onclick="clearScreen()">C</button>
+
+        <button onclick="press('7')">7</button>
+        <button onclick="press('8')">8</button>
+        <button onclick="press('9')">9</button>
+        <button onclick="press('/')">/</button>
+
+        <button onclick="press('4')">4</button>
+        <button onclick="press('5')">5</button>
+        <button onclick="press('6')">6</button>
+        <button onclick="press('*')">*</button>
+
+        <button onclick="press('1')">1</button>
+        <button onclick="press('2')">2</button>
+        <button onclick="press('3')">3</button>
+        <button onclick="press('-')">-</button>
+
+        <button onclick="press('0')">0</button>
+        <button onclick="press('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+        <button onclick="press('+')">+</button>
+
+        <button class="science" onclick="func('Math.sqrt(')">√</button>
+        <button class="science" onclick="func('Math.log(')">log</button>
+        <button onclick="press('(')">(</button>
+        <button onclick="press(')')">)</button>
+    </div>
+</div>
+
+<script>
+let screen = document.getElementById("screen");
+
+function press(val) {
+    if (screen.innerText === "0") {
+        screen.innerText = val;
+    } else {
+        screen.innerText += val;
+    }
+}
+
+function func(val) {
+    if (screen.innerText === "0") {
+        screen.innerText = val;
+    } else {
+        screen.innerText += val;
+    }
+}
+
+function calculate() {
+    try {
+        let result = eval(screen.innerText);
+        screen.innerText = result;
+    } catch {
+        screen.innerText = "Error";
+    }
+}
+
+function clearScreen() {
+    screen.innerText = "0";
+}
+
+function toggleTheme() {
+    document.body.classList.toggle("light");
+}
+
+/* keyboard */
+document.addEventListener("keydown", function(e) {
+    if (!isNaN(e.key) || "+-*/().".includes(e.key)) {
+        press(e.key);
+    } else if (e.key === "Enter") {
+        calculate();
+    } else if (e.key === "Backspace") {
+        screen.innerText = screen.innerText.slice(0, -1) || "0";
+    }
+});
+</script>
+
+</body>
+</html>
